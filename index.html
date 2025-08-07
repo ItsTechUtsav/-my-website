@@ -1,0 +1,214 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Ball - Jumping Game</title>
+    <link href="style.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <div class="game-container">
+        <!-- Front Page -->
+        <div id="frontPage" class="front-page">
+            <div class="title-section">
+                <h1 class="game-title">Super Ball</h1>
+                <p class="game-subtitle">The Ultimate Jumping Challenge</p>
+                <div class="bouncing-ball-demo"></div>
+            </div>
+            
+            <div class="menu-buttons">
+                <button id="startGameBtn" class="main-btn start-btn">
+                    <span class="btn-icon">🎮</span>
+                    Start Game
+                </button>
+                
+                <button id="levelSelectBtn" class="main-btn level-btn">
+                    <span class="btn-icon">🎯</span>
+                    Select Level
+                </button>
+                
+                <button id="settingsBtn" class="main-btn settings-btn">
+                    <span class="btn-icon">⚙️</span>
+                    Settings
+                </button>
+                
+                <button id="achievementsBtn" class="main-btn achievements-btn">
+                    <span class="btn-icon">🏆</span>
+                    Achievements
+                </button>
+                
+                <button id="helpBtn" class="main-btn help-btn">
+                    <span class="btn-icon">❓</span>
+                    How to Play
+                </button>
+            </div>
+            
+            <div class="stats-preview">
+                <div class="stat-item">
+                    <span class="stat-label">High Score</span>
+                    <span id="frontHighScore" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Games Played</span>
+                    <span id="frontGamesPlayed" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Best Level</span>
+                    <span id="frontBestLevel" class="stat-value">1</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level Selection Page -->
+        <div id="levelSelectPage" class="level-select-page" style="display: none;">
+            <div class="page-header">
+                <h2>Select Level</h2>
+                <button id="backToMenuBtn" class="back-btn">← Back</button>
+            </div>
+            
+            <div class="levels-grid">
+                <div class="level-card" data-level="1">
+                    <div class="level-number">1</div>
+                    <div class="level-name">Beginner Hills</div>
+                    <div class="level-difficulty">Easy</div>
+                    <div class="level-stars">
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                    </div>
+                </div>
+                
+                <div class="level-card" data-level="2">
+                    <div class="level-number">2</div>
+                    <div class="level-name">Forest Jump</div>
+                    <div class="level-difficulty">Medium</div>
+                    <div class="level-stars">
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                    </div>
+                </div>
+                
+                <div class="level-card" data-level="3">
+                    <div class="level-number">3</div>
+                    <div class="level-name">Desert Storm</div>
+                    <div class="level-difficulty">Hard</div>
+                    <div class="level-stars">
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                        <span class="star">⭐</span>
+                    </div>
+                </div>
+                
+                <div class="level-card locked" data-level="4">
+                    <div class="level-number">4</div>
+                    <div class="level-name">Sky Tower</div>
+                    <div class="level-difficulty">Expert</div>
+                    <div class="lock-icon">🔒</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Panel -->
+        <div id="settingsPanel" class="settings-panel" style="display: none;">
+            <div class="page-header">
+                <h2>Settings</h2>
+                <button id="closeSettingsBtn" class="back-btn">← Back</button>
+            </div>
+            
+            <div class="settings-grid">
+                <div class="setting-group">
+                    <label for="difficultySelect">Game Difficulty:</label>
+                    <select id="difficultySelect">
+                        <option value="easy">Easy</option>
+                        <option value="normal" selected>Normal</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+                
+                <div class="setting-group">
+                    <label for="ballColorSelect">Ball Color:</label>
+                    <select id="ballColorSelect">
+                        <option value="#ff6b6b" selected>Red</option>
+                        <option value="#4ecdc4">Cyan</option>
+                        <option value="#45b7d1">Blue</option>
+                        <option value="#96ceb4">Green</option>
+                        <option value="#feca57">Yellow</option>
+                        <option value="#ff9ff3">Pink</option>
+                    </select>
+                </div>
+                
+                <div class="setting-group">
+                    <label for="soundToggle">Sound Effects:</label>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="soundToggle" checked>
+                        <label for="soundToggle" class="toggle-label"></label>
+                    </div>
+                </div>
+                
+                <div class="setting-group">
+                    <label for="showFPS">Show FPS:</label>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="showFPS">
+                        <label for="showFPS" class="toggle-label"></label>
+                    </div>
+                </div>
+                
+                <div class="setting-group">
+                    <label for="particleEffects">Particle Effects:</label>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="particleEffects" checked>
+                        <label for="particleEffects" class="toggle-label"></label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Page -->
+        <div id="gamePage" class="game-page" style="display: none;">
+            <div class="game-header">
+                <div class="game-info">
+                    <div class="score">Score: <span id="score">0</span></div>
+                    <div class="level">Level: <span id="currentLevel">1</span></div>
+                    <div class="high-score">High Score: <span id="highScore">0</span></div>
+                    <div class="fps" id="fpsDisplay" style="display: none;">FPS: <span id="fps">60</span></div>
+                </div>
+                <button id="pauseBtn" class="pause-btn">⏸️</button>
+            </div>
+
+            <!-- Game Canvas -->
+            <canvas id="gameCanvas" width="800" height="400"></canvas>
+
+            <!-- Game Controls -->
+            <div class="game-controls">
+                <p>Press SPACEBAR or click to jump!</p>
+                <div class="control-buttons">
+                    <button id="startBtn" class="control-btn">Start Game</button>
+                    <button id="restartBtn" class="control-btn" style="display: none;">Restart</button>
+                    <button id="backToMenuFromGame" class="control-btn">Menu</button>
+                </div>
+            </div>
+
+            <!-- Game Over Modal -->
+            <div id="gameOver" class="game-over-modal" style="display: none;">
+                <div class="modal-content">
+                    <h2>Game Over!</h2>
+                    <div class="game-over-stats">
+                        <p>Final Score: <span id="finalScore">0</span></p>
+                        <p>Time Played: <span id="timePlayed">0</span>s</p>
+                        <p>Level Reached: <span id="levelReached">1</span></p>
+                    </div>
+                    <div class="game-over-buttons">
+                        <button id="playAgainBtn" class="modal-btn primary">Play Again</button>
+                        <button id="mainMenuBtn" class="modal-btn">Main Menu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
